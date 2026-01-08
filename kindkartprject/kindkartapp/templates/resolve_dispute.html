@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resolve Dispute</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            background: url('/static/images/bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #2cc48d;
+            color: white;
+            padding: 20px;
+            height: 100vh;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .content-area {
+            margin-left: 250px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .content {
+            flex: 1;
+            padding: 40px;
+        }
+
+        h2 {
+            color: #2cc48d;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        strong {
+            color: #444;
+        }
+
+        form {
+            margin-top: 25px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin: 20px 0 10px;
+            color: #2cc48d;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: #2cc48d;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #25a97a;
+        }
+
+        .footer {
+            padding: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: white;
+            background-color: #2cc48d;
+        }
+    </style>
+</head>
+<body>
+
+  <div class="main-container">
+    <div class="sidebar">
+      <h2>Admin Panel</h2>
+      <a href="{% url 'admindashboard' %}">🏠 Dashboard</a>
+      <a href="{% url 'view_all_items' %}">📋 All Items</a>
+      <a href="{% url 'view_users' %}">👥 Users</a>
+      <a href="{% url 'manage_claims' %}">📦 Manage Claims</a>
+      <a href="{% url 'add_category' %}">➕ Add Category</a>
+      <a href="{% url 'donation_history_admin' %}">🧾 Donation History</a>
+      <a href="{% url 'logouts' %}">🚪 Logout</a>
+    </div>
+
+    <div class="content-area">
+      <div class="content">
+        <h2>Resolve Dispute for: {{ claim.item_id.item_name }}</h2>
+
+        <p><strong>Charity:</strong> {{ claim.charity_id.username }}</p>
+        <p><strong>Status:</strong> {{ claim.status }}</p>
+
+        {% if dispute %}
+            <p><strong>Dispute Explanation:</strong> {{ dispute.log }}</p>
+        {% else %}
+            <p><em>No dispute explanation found.</em></p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Choose resolution:</label>
+            <input type="radio" name="action" value="approve" required> Approve Claim<br>
+            <input type="radio" name="action" value="reject"> Reject Claim<br>
+
+            <label>Admin Note (optional):</label>
+            <textarea name="note" rows="4" placeholder="Add an optional note..."></textarea>
+
+            <button type="submit">Submit Resolution</button>
+        </form>
+      </div>
+
+      <div class="footer">
+        &copy; {{ current_year }} KindKart Donation Platform
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

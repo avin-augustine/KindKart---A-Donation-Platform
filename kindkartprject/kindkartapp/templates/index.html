@@ -1,0 +1,636 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindKart - Donation Platform</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #2cc48d;
+            --primary-dark: #25aa7a;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+        }
+        
+        .navbar-brand img {
+            height: 50px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('{% static "img/banner/banner.png" %}') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 150px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h3 {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .section-title h3 span {
+            color: var(--primary-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+        
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-10px);
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 30px;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+        
+        .counter-section {
+            background: linear-gradient(rgba(44, 196, 141, 0.9), rgba(44, 196, 141, 0.9)), url('{% static "img/counter-bg.jpg" %}') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .counter-item {
+            text-align: center;
+        }
+        
+        .counter-item i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .counter-item h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .news-item {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        .bg_green{
+            background-color: rgba(30, 107, 53, 0.845);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <!-- Top Bar -->
+        <div class="bg_green text-white py-2">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <span class="me-3"><i class="fas fa-phone me-1"></i> +91 9809843567</span>
+                            <span><i class="fas fa-envelope me-1"></i> kindkart@gmail.com</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'index' %}">
+                    <img src="{% static 'img/logo.png' %}" alt="KindKart">
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'index' %}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'About' %}">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+                        </li>
+                        
+                        {% if user.is_authenticated %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user me-1"></i>{{ user.username }}
+                            </a>
+                            <ul class="dropdown-menu">
+                                {% if user.is_superuser %}
+                                <li><a class="dropdown-item" href="{% url 'admindashboard' %}">Admin Dashboard</a></li>
+                                {% elif user.user_type == 'donor' %}
+                                <li><a class="dropdown-item" href="{% url 'donorhome' %}">Donor Dashboard</a></li>
+                                {% elif user.user_type == 'charity' %}
+                                <li><a class="dropdown-item" href="{% url 'charityhome' %}">Charity Dashboard</a></li>
+                                {% endif %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{% url 'logouts' %}">Logout</a></li>
+                            </ul>
+                        </li>
+                        {% else %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                Registration
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'donor_reg' %}">Donor</a></li>
+                                <li><a class="dropdown-item" href="{% url 'charity_reg' %}">Charity</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'logins' %}">Login</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="hero-content">
+                        <span class="badge bg-primary mb-3">Get Started Today</span>
+                        <h1 class="display-4 fw-bold mb-4">One Platform. Endless Possibilities to Give</h1>
+                        <p class="lead mb-4">At KindKart, we believe in extending a helping hand to those in need, whether it's children facing hardships, families affected by floods, or communities dealing with other crises.</p>
+                        <a href="{% url 'About' %}" class="btn btn-primary-custom">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reasons Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section-title text-center">
+                        <h3><span>Reason of Helping</span></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-custom h-100 text-center">
+                        <div class="card-body p-4">
+                            <div class="mb-4">
+                                <img src="{% static 'img/help/1.png' %}" alt="Collecting Fund" class="img-fluid" style="max-height: 80px;">
+                            </div>
+                            <h4 class="card-title">Collecting Fund</h4>
+                            <p class="card-text">Your donations to KindKart help us provide essential support to children, flood victims, and others in need. Together, we can make a meaningful difference.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-custom h-100 text-center">
+                        <div class="card-body p-4">
+                            <div class="mb-4">
+                                <img src="{% static 'img/help/2.png' %}" alt="Blood Camp" class="img-fluid" style="max-height: 80px;">
+                            </div>
+                            <h4 class="card-title">Blood Camp</h4>
+                            <p class="card-text">KindKart organizes blood donation camps to help save lives during critical times.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-custom h-100 text-center">
+                        <div class="card-body p-4">
+                            <div class="mb-4">
+                                <img src="{% static 'img/help/3.png' %}" alt="Friendly Volunteer" class="img-fluid" style="max-height: 80px;">
+                            </div>
+                            <h4 class="card-title">Friendly Volunteer</h4>
+                            <p class="card-text">Our friendly volunteers are the heart of KindKart, offering time, care, and compassion to support every cause. Their dedication helps bring smiles and hope to those we serve.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="bg-light section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.youtube.com/embed/MG3jGHnBVQs" title="KindKart Activities" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="ps-lg-4">
+                        <div class="section-title text-start">
+                            <h3><span>Watch Our Latest</span><br>Activities</h3>
+                        </div>
+                        <p class="mb-3">Stay connected with KindKart by watching our latest activities. From donation drives and blood camps to community outreach and emergency relief efforts, our actions speak louder than words.</p>
+                        <p class="mb-4">Discover how KindKart is making an impact through our latest activities. Whether it's helping children, supporting disaster relief, or organizing community events, each effort brings us closer to a better tomorrow.</p>
+                        <a href="{% url 'logins' %}" class="btn btn-primary-custom">Donate Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Causes Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section-title text-center">
+                        <h3><span>Popular Causes</span></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-custom">
+                        <img src="{% static 'img/causes/1.png' %}" class="card-img-top" alt="Help us to Send Food">
+                        <div class="card-body">
+                            <div class="progress mb-3" style="height: 8px;">
+                                <div class="progress-bar bg-primary" style="width: 30%"></div>
+                            </div>
+                            <h5 class="card-title">Help us to Send Food</h5>
+                            <p class="card-text">At KindKart, we believe in creating meaningful impact by supporting causes that matter.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-custom">
+                        <img src="{% static 'img/causes/2.png' %}" class="card-img-top" alt="Clothes For Everyone">
+                        <div class="card-body">
+                            <div class="progress mb-3" style="height: 8px;">
+                                <div class="progress-bar bg-primary" style="width: 30%"></div>
+                            </div>
+                            <h5 class="card-title">Clothes For Everyone</h5>
+                            <p class="card-text">At KindKart, we believe in creating meaningful impact by supporting causes that matter.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-custom">
+                        <img src="{% static 'img/causes/3.png' %}" class="card-img-top" alt="Water For All Children">
+                        <div class="card-body">
+                            <div class="progress mb-3" style="height: 8px;">
+                                <div class="progress-bar bg-primary" style="width: 30%"></div>
+                            </div>
+                            <h5 class="card-title">Water For All Children</h5>
+                            <p class="card-text">At KindKart, we believe in creating meaningful impact by supporting causes that matter.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Counter Section -->
+    <section class="counter-section text-white">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="counter-item">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3 class="counter">120</h3>
+                        <p>Finished Event</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="counter-item">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3 class="counter">89</h3>
+                        <p>Happy People</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="counter-item">
+                        <i class="fas fa-hands-helping"></i>
+                        <h3 class="counter">156</h3>
+                        <p>Volunteers</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="counter-item">
+                        <i class="fas fa-gift"></i>
+                        <h3 class="counter">234</h3>
+                        <p>Donations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Volunteers Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section-title text-center">
+                        <h3><span>Our Volunteers</span></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-custom text-center">
+                        <img src="{% static 'img/volenteer/1.png' %}" class="card-img-top" alt="Akhil">
+                        <div class="card-body">
+                            <h5 class="card-title">Akhil</h5>
+                            <p class="card-text text-muted">Donor</p>
+                            <div class="social-links justify-content-center">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-custom text-center">
+                        <img src="{% static 'img/volenteer/2.png' %}" class="card-img-top" alt="Emran Ahmed">
+                        <div class="card-body">
+                            <h5 class="card-title">Emran Ahmed</h5>
+                            <p class="card-text text-muted">Volunteer</p>
+                            <div class="social-links justify-content-center">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-custom text-center">
+                        <img src="{% static 'img/volenteer/3.png' %}" class="card-img-top" alt="Sabbir Ahmed">
+                        <div class="card-body">
+                            <h5 class="card-title">Sabbir Ahmed</h5>
+                            <p class="card-text text-muted">Volunteer</p>
+                            <div class="social-links justify-content-center">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="bg-light section-padding">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section-title text-center">
+                        <h3><span>News & Updates</span></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card card-custom">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="{% static 'img/news/1.png' %}" class="img-fluid h-100 w-100" style="object-fit: cover;" alt="News">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <small class="text-muted">July 18, 2019</small>
+                                    <h5 class="card-title">Frontline Heroes Save Lives and Hope</h5>
+                                    <p class="card-text">In the aftermath of devastating wildfires, firefighters risked everything to save communities.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card card-custom">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="{% static 'img/news/2.png' %}" class="img-fluid h-100 w-100" style="object-fit: cover;" alt="News">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <small class="text-muted">July 18, 2019</small>
+                                    <h5 class="card-title">Spiritual Strength in Times of Crisis</h5>
+                                    <p class="card-text">In flood-affected regions, local communities came together for a collective prayer and meal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation CTA Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section-title text-center">
+                        <h3><span>Make a Donation</span></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <p class="lead mb-4">Your contribution can make a significant difference in someone's life. Join us in our mission to spread kindness and hope.</p>
+                    <a href="{% url 'logins' %}" class="btn btn-primary-custom btn-lg">Donate Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-widget">
+                        <img src="{% static 'img/footer_logo.png' %}" alt="KindKart" class="mb-3" style="height: 50px;">
+                        <p class="mb-3">At KindKart, we believe in extending a helping hand to those in need, whether it's children facing hardships, families affected by floods, or communities dealing with other crises.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-dribbble"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-widget">
+                        <h5 class="text-white mb-3">Services</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#">Donate</a></li>
+                            <li><a href="#">Sponsor</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h5 class="text-white mb-3">Contacts</h5>
+                        <p>+91 9809843567<br>
+                        info@loveuscharity.com<br>
+                        Flat 20, Reynolds Neck, North Helenaville, FV77 8WS</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h5 class="text-white mb-3">Top News</h5>
+                        <div class="news-item">
+                            <div class="d-flex">
+                                <img src="{% static 'img/news/news_1.png' %}" alt="News" class="flex-shrink-0 me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                <div>
+                                    <h6 class="text-white mb-1">School for African Children</h6>
+                                    <small class="text-muted">Jun 12, 2019</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="news-item">
+                            <div class="d-flex">
+                                <img src="{% static 'img/news/news_2.png' %}" alt="News" class="flex-shrink-0 me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                <div>
+                                    <h6 class="text-white mb-1">School for African Children</h6>
+                                    <small class="text-muted">Jun 12, 2019</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-12">
+                    <hr class="bg-secondary">
+                    <p class="text-center text-muted mb-0">&copy; 2025 KindKart Donation Platform. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Counter Animation -->
+    <script>
+        // Simple counter animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+        
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target') || +counter.innerText;
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(updateCount, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            
+            updateCount();
+        });
+    </script>
+</body>
+</html>

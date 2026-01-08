@@ -1,0 +1,244 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Registration - KindKart</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #2cc48d;
+            --primary-dark: #25aa7a;
+        }
+        
+        body {
+            background: linear-gradient(rgba(44, 196, 141, 0.9), rgba(44, 196, 141, 0.9)), url('{% static "images/donor-bg.jpg" %}') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .registration-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            margin: 20px auto;
+        }
+        
+        .registration-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .registration-header h2 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .registration-header p {
+            color: #666;
+            margin-bottom: 0;
+        }
+        
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(44, 196, 141, 0.25);
+        }
+        
+        .btn-primary-custom {
+            background: var(--primary-color);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .login-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .input-icon {
+            position: relative;
+        }
+        
+        .input-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+        
+        .input-icon .form-control {
+            padding-left: 45px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="registration-container">
+                    <div class="registration-header">
+                        <h2><i class="fas fa-heart me-2"></i>Donor Registration</h2>
+                        <p>Start your journey of giving today</p>
+                    </div>
+
+                    <!-- Messages -->
+                    {% if messages %}
+                    <div class="mb-4">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-triangle{% endif %} me-2"></i>
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" action="donor_reg" autocomplete="off">
+                        {% csrf_token %}
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="input-icon">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" class="form-control" name="fname" placeholder="First Name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-icon">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" class="form-control" name="lname" placeholder="Last Name" required>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="input-icon">
+                                    <i class="fas fa-user-tag"></i>
+                                    <input type="text" class="form-control" name="username" placeholder="Username" required minlength="4">
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="input-icon">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" class="form-control" name="email" placeholder="Email" required>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="input-icon">
+                                    <i class="fas fa-phone"></i>
+                                    <input type="text" class="form-control" name="phone" placeholder="Phone Number" required pattern="^\d{10}$" title="Phone number must be 10 digits long">
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="input-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <input type="text" class="form-control" name="address" placeholder="Address (Area, City, District)" required>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="input-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" class="form-control" name="password" placeholder="Password" required minlength="8">
+                                </div>
+                                <div class="form-text">Password must be at least 8 characters long</div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary-custom">
+                                <i class="fas fa-user-plus me-2"></i>Register as Donor
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="login-link">
+                        <p>Already have an account? <a href="{% url 'logins' %}">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Form validation enhancement
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneInput = document.querySelector('input[name="phone"]');
+            const passwordInput = document.querySelector('input[name="password"]');
+            
+            phoneInput.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '');
+            });
+            
+            passwordInput.addEventListener('input', function() {
+                const feedback = document.createElement('div');
+                feedback.className = 'form-text';
+                
+                if (this.value.length < 8) {
+                    feedback.innerHTML = '<i class="fas fa-exclamation-triangle text-warning me-1"></i>Password should be at least 8 characters';
+                    feedback.className = 'form-text text-warning';
+                } else {
+                    feedback.innerHTML = '<i class="fas fa-check-circle text-success me-1"></i>Password strength: Good';
+                    feedback.className = 'form-text text-success';
+                }
+                
+                const existingFeedback = this.parentNode.nextElementSibling;
+                if (existingFeedback && existingFeedback.classList.contains('form-text')) {
+                    existingFeedback.remove();
+                }
+                this.parentNode.parentNode.appendChild(feedback);
+            });
+        });
+    </script>
+</body>
+</html>

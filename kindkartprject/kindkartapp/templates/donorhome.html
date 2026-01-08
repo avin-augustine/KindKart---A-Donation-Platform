@@ -1,0 +1,108 @@
+{% extends "donor_base.html" %}
+{% load static %}
+
+{% block title %}Donor Home{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <!-- Welcome Section -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-8 text-center">
+      <div class="card card-custom border-0 shadow-lg">
+        <div class="card-body py-5">
+          <h1 class="display-4 text-primary mb-3">Welcome {{ username }}!</h1>
+          <p class="lead text-muted mb-4">Thank you for your generosity in helping others through donations</p>
+          
+          <!-- Quick Stats -->
+          <div class="row g-4 mb-4">
+            <div class="col-md-3">
+              <div class="text-center">
+                <div class="h2 text-primary mb-1">{{ stats.total_items|default:"0" }}</div>
+                <small class="text-muted">Total Items</small>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="text-center">
+                <div class="h2 text-success mb-1">{{ stats.available_items|default:"0" }}</div>
+                <small class="text-muted">Available</small>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="text-center">
+                <div class="h2 text-warning mb-1">{{ stats.claimed_items|default:"0" }}</div>
+                <small class="text-muted">Claimed</small>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="text-center">
+                <div class="h2 text-info mb-1">{{ stats.donated_items|default:"0" }}</div>
+                <small class="text-muted">Donated</small>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Action Buttons -->
+          <div class="row g-3 justify-content-center">
+            <div class="col-md-4">
+              <a href="{% url 'add_items' %}" class="btn btn-primary-custom btn-lg w-100 py-3">
+                <i class="fas fa-plus me-2"></i>Add Items
+              </a>
+            </div>
+            <div class="col-md-4">
+              <a href="{% url 'my_items' %}" class="btn btn-outline-primary btn-lg w-100 py-3">
+                <i class="fas fa-box me-2"></i>My Listed Items
+              </a>
+            </div>
+            <div class="col-md-4">
+              <a href="{% url 'donor_notifications' %}" class="btn btn-outline-primary btn-lg w-100 py-3">
+                <i class="fas fa-bell me-2"></i>Notifications
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="row">
+    <div class="col-lg-10 mx-auto">
+      <div class="card border-0 shadow">
+        <div class="card-header bg-primary text-white">
+          <h5 class="card-title mb-0">
+            <i class="fas fa-history me-2"></i>Recent Activity
+          </h5>
+        </div>
+        <div class="card-body">
+          {% if recent_activity %}
+            <div class="list-group list-group-flush">
+              {% for activity in recent_activity %}
+              <div class="list-group-item d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                  <i class="fas 
+                    {% if activity.type == 'claim' %}fa-hand-holding-heart text-warning
+                    {% elif activity.type == 'donation' %}fa-gift text-success
+                    {% else %}fa-info-circle text-primary{% endif %} 
+                    me-3 fa-lg"></i>
+                  <div>
+                    <h6 class="mb-1">{{ activity.title }}</h6>
+                    <p class="mb-1 text-muted small">{{ activity.description }}</p>
+                  </div>
+                </div>
+                <span class="badge bg-secondary">{{ activity.date }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="text-center py-4">
+              <i class="fas fa-inbox fa-2x text-muted mb-3"></i>
+              <p class="text-muted mb-0">No recent activity</p>
+              <p class="text-muted small">Start by adding your first donation item!</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

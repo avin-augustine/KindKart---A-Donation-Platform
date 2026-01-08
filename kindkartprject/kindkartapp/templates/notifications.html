@@ -1,0 +1,11 @@
+<h2>My Notifications</h2>
+<ul>
+    {% for note in notifications %}
+        <li {% if not note.is_read %} style="font-weight:bold;" {% endif %}>
+            {{ note.message }}<br>
+            <small>{{ note.timestamp }}</small>
+        </li>
+    {% empty %}
+        <li>No notifications.</li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Claims</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('/static/images/bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .container {
+      background-color: rgba(255, 255, 255, 0.95);
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 30px;
+      border-radius: 10px;
+    }
+    h2 {
+      text-align: center;
+      color: #2cc48d;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+    }
+    th {
+      background-color: #2cc48d;
+      color: white;
+    }
+    .btn {
+      padding: 6px 12px;
+      border-radius: 4px;
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+    }
+    .approve { background-color: #28a745; }
+    .reject { background-color: #dc3545; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>Pending Claims</h2>
+  <table>
+    <tr>
+      <th>Item</th>
+      <th>Claimed By</th>
+      <th>Claim Date</th>
+      <th>Actions</th>
+    </tr>
+    {% for claim in claims %}
+    <tr>
+      <td>{{ claim.item.item_name }}</td>
+      <td>{{ claim.claimed_by.username }}</td>
+      <td>{{ claim.claim_date|date:"Y-m-d H:i" }}</td>
+      <td>
+        <a href="{% url 'update_claim_status' claim.id 'approve' %}" class="btn approve">Approve</a>
+        <a href="{% url 'update_claim_status' claim.id 'reject' %}" class="btn reject">Reject</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No pending claims.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+</body>
+</html>

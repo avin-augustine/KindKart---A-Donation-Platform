@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Raise Dispute</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e9fdf6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            color: #2cc48d;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #2cc48d;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            resize: vertical;
+            margin-top: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin-top: 20px;
+            text-decoration: none;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-danger {
+            background-color: #ff4d4d;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #e63939;
+        }
+
+        .btn-secondary {
+            background-color: #ccc;
+            color: #333;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background-color: #b3b3b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>Raise Dispute for "{{ claim.item_id.item_name }}"</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <label for="reason">Explain your issue:</label>
+            <textarea name="reason" id="reason" rows="5" required></textarea>
+            <br>
+            <button type="submit" class="btn btn-danger">Submit Dispute</button>
+            <a href="{% url 'my_claims' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

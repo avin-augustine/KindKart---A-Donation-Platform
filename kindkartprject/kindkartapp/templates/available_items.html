@@ -1,0 +1,111 @@
+{% extends "charity_base.html" %}
+{% load static %}
+
+{% block title %}Available Items{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row">
+    <div class="col-12">
+      <!-- Header Section -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <h2 class="text-primary mb-0">
+                <i class="fas fa-boxes me-2"></i>Available Items
+              </h2>
+              <p class="text-muted mb-0">Browse and claim available donations</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Items Grid -->
+      <div class="row g-4">
+        {% for item in items %}
+        <div class="col-lg-6 col-xl-4">
+          <div class="card card-custom h-100 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h5 class="card-title text-primary">{{ item.item_name }}</h5>
+                <span class="badge bg-secondary">{{ item.category_id.category_name }}</span>
+              </div>
+              
+              <p class="card-text text-muted mb-3">{{ item.description|truncatewords:20 }}</p>
+              
+              <div class="item-details mb-3">
+                <div class="row small text-muted">
+                  <div class="col-12 mb-1">
+                    <i class="fas fa-map-marker-alt me-1"></i>
+                    {{ item.donor_id.address|default:"Location not specified" }}
+                  </div>
+                  <div class="col-12 mb-1">
+                    <i class="fas fa-user me-1"></i>
+                    Donor: {{ item.donor_id.username }}
+                  </div>
+                  <div class="col-12">
+                    <i class="fas fa-calendar me-1"></i>
+                    Listed: {{ item.created_at|date:"M d, Y" }}
+                  </div>
+                </div>
+              </div>
+              
+              <div class="d-grid">
+                <a href="{% url 'claim_item' item.id %}" class="btn btn-primary-custom">
+                  <i class="fas fa-hand-holding-heart me-1"></i> Claim Item
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+          <div class="card border-0 text-center py-5">
+            <div class="card-body">
+              <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+              <h4 class="text-muted">No Available Items</h4>
+              <p class="text-muted">There are currently no items available for claiming.</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Pagination -->
+      {% if items.has_other_pages %}
+      <nav aria-label="Items pagination" class="mt-5">
+        <ul class="pagination justify-content-center">
+          {% if items.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ items.previous_page_number }}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}">
+              Previous
+            </a>
+          </li>
+          {% endif %}
+          
+          {% for i in items.paginator.page_range %}
+            {% if items.number == i %}
+            <li class="page-item active"><span class="page-link">{{ i }}</span></li>
+            {% else %}
+            <li class="page-item"><a class="page-link" href="?page={{ i }}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}">{{ i }}</a></li>
+            {% endif %}
+          {% endfor %}
+          
+          {% if items.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ items.next_page_number }}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}">
+              Next
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% endblock %}

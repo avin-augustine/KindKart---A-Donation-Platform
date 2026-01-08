@@ -1,0 +1,63 @@
+{% extends "adminbase.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-4">
+  <h1 class="mb-4">Welcome, Admin</h1>
+  
+  <!-- Stats Cards -->
+  <div class="row mb-5">
+    <div class="col-md-4 mb-3">
+      <div class="card card-custom h-100">
+        <div class="card-body">
+          <h3 class="card-title">Total Users</h3>
+          <p class="card-text display-6">{{ user_count }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card card-custom h-100">
+        <div class="card-body">
+          <h3 class="card-title">Total Items</h3>
+          <p class="card-text display-6">{{ item_count }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card card-custom h-100">
+        <div class="card-body">
+          <h3 class="card-title">Pending Claims</h3>
+          <p class="card-text display-6">{{ pending_claims }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Recent Donation Transactions -->
+  <h2 class="mb-4">Recent Donation Transactions</h2>
+  <div class="row">
+    {% for t in transactions %}
+    <div class="col-md-6 col-lg-4 mb-3">
+      <div class="card card-custom h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ t.claim_id.item_id.item_name }}</h5>
+          {% if t.log %}
+          <p class="card-text"><strong>Log:</strong> {{ t.log }}</p>
+          {% else %}
+          <p class="card-text"><strong>Log:</strong> --- </p>
+          {% endif %}
+          <p class="card-text"><strong>Date:</strong> {{ t.history_date|date:"Y-m-d H:i" }}</p>
+          <p class="card-text"><strong>Dispute Status:</strong> {{ t.dispute_status }}</p>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <div class="alert alert-info">No transactions available.</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

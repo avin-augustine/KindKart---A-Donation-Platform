@@ -1,0 +1,196 @@
+{% extends "donor_base.html" %}
+{% load static %}
+
+{% block title %}Add Item{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-lg">
+        <div class="card-header bg-primary text-white py-3">
+          <h4 class="card-title mb-0 text-center">
+            <i class="fas fa-plus-circle me-2"></i>Add New Item
+          </h4>
+        </div>
+        <div class="card-body p-4">
+          <!-- Success Message -->
+          {% if success_message %}
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>{{ success_message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+          {% endif %}
+
+          <form action="{% url 'add_items' %}" method="POST" autocomplete="off">
+            {% csrf_token %}
+            
+            <div class="row g-3">
+              <!-- Category Selection -->
+              <div class="col-md-6">
+                <label for="cid" class="form-label fw-semibold">
+                  <i class="fas fa-tag me-1"></i>Category
+                </label>
+                <select name="cid" id="cid" class="form-select" required>
+                  <option value="">Select a category</option>
+                  {% for i in data %}
+                  <option value="{{ i.id }}">{{ i.category_name }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <!-- Item Name -->
+              <div class="col-md-6">
+                <label for="item_name" class="form-label fw-semibold">
+                  <i class="fas fa-cube me-1"></i>Item Name
+                </label>
+                <input type="text" name="item_name" id="item_name" class="form-control" 
+                       placeholder="Enter item name" required>
+              </div>
+
+              <!-- Description -->
+              <div class="col-12">
+                <label for="description" class="form-label fw-semibold">
+                  <i class="fas fa-align-left me-1"></i>Description
+                </label>
+                <textarea name="description" id="description" class="form-control" 
+                          rows="4" placeholder="Describe the item's condition, size, and any relevant details..." 
+                          required></textarea>
+                <div class="form-text">Be descriptive to help charities understand what you're offering.</div>
+              </div>
+            </div>
+
+            <!-- Help Text -->
+            <div class="alert alert-info mt-4">
+              <div class="d-flex">
+                <i class="fas fa-info-circle me-2 mt-1"></i>
+                <div>
+                  <strong>Tips for better donations:</strong>
+                  <ul class="mb-0 mt-1">
+                    <li>Provide clear, honest descriptions</li>
+                    <li>Include any flaws or damage</li>
+                    <li>Mention the item's approximate age</li>
+                    <li>Specify if it needs any repairs</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+              <a href="{% url 'my_items' %}" class="btn btn-outline-secondary me-md-2">
+                <i class="fas fa-arrow-left me-1"></i> Back to My Items
+              </a>
+              <button type="submit" class="btn btn-primary-custom">
+                <i class="fas fa-plus me-1"></i> Add Item
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <div class="card card-custom text-center">
+            <div class="card-body py-3">
+              <h5 class="text-primary mb-1">{{ stats.total_items|default:"0" }}</h5>
+              <small class="text-muted">Total Items Listed</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-custom text-center">
+            <div class="card-body py-3">
+              <h5 class="text-success mb-1">{{ stats.active_items|default:"0" }}</h5>
+              <small class="text-muted">Currently Available</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-custom text-center">
+            <div class="card-body py-3">
+              <h5 class="text-info mb-1">{{ stats.claimed_items|default:"0" }}</h5>
+              <small class="text-muted">Successfully Claimed</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Auto-dismiss success message after 5 seconds
+  setTimeout(function() {
+    const alert = document.querySelector('.alert-success');
+    if (alert) {
+      const bsAlert = new bootstrap.Alert(alert);
+      bsAlert.close();
+    }
+  }, 5000);
+
+  // Form validation enhancement
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    const itemName = document.getElementById('item_name');
+    const description = document.getElementById('description');
+    
+    form.addEventListener('submit', function(e) {
+      let valid = true;
+      
+      // Basic validation
+      if (itemName.value.trim().length < 2) {
+        valid = false;
+        showValidationError(itemName, 'Item name must be at least 2 characters long');
+      }
+      
+      if (description.value.trim().length < 10) {
+        valid = false;
+        showValidationError(description, 'Description should be at least 10 characters long');
+      }
+      
+      if (!valid) {
+        e.preventDefault();
+      }
+    });
+    
+    function showValidationError(element, message) {
+      // Remove existing error
+      const existingError = element.parentNode.querySelector('.invalid-feedback');
+      if (existingError) {
+        existingError.remove();
+      }
+      element.classList.remove('is-invalid');
+      
+      // Add new error
+      element.classList.add('is-invalid');
+      const errorDiv = document.createElement('div');
+      errorDiv.className = 'invalid-feedback';
+      errorDiv.textContent = message;
+      element.parentNode.appendChild(errorDiv);
+    }
+    
+    // Real-time validation
+    itemName.addEventListener('input', function() {
+      if (this.value.trim().length >= 2) {
+        this.classList.remove('is-invalid');
+        this.classList.add('is-valid');
+      } else {
+        this.classList.remove('is-valid');
+      }
+    });
+    
+    description.addEventListener('input', function() {
+      if (this.value.trim().length >= 10) {
+        this.classList.remove('is-invalid');
+        this.classList.add('is-valid');
+      } else {
+        this.classList.remove('is-valid');
+      }
+    });
+  });
+</script>
+{% endblock %}

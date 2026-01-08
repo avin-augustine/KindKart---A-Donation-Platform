@@ -1,0 +1,87 @@
+{% extends "adminbase.html" %}
+{% load static %}
+
+{% block title %}Add Category{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-4">
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <h2 class="mb-4 text-center">Add Category</h2>
+      
+      {% if success_message %}
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ success_message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      {% endif %}
+      
+      <!-- Category Form -->
+      <div class="card mb-5">
+        <div class="card-body">
+          <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="category_item" class="form-label">Category Name:</label>
+              <input type="text" class="form-control" name="category_item" id="category_item" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Category</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Display Categories Table -->
+      {% if category %}
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Available Categories</h3>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-striped mb-0">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Category Name</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for cat in category %}
+                <tr>
+                  <td>{{ cat.id }}</td>
+                  <td>{{ cat.category_name }}</td>
+                  <td>
+                    <a href="?delete={{ cat.id }}" 
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure you want to delete this category?');">
+                      <i class="fas fa-trash me-1"></i> Delete
+                    </a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="alert alert-info mt-4">No categories added yet.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Auto-hide success message after 5 seconds
+  setTimeout(function() {
+    const alert = document.querySelector('.alert');
+    if (alert) {
+      const bsAlert = new bootstrap.Alert(alert);
+      bsAlert.close();
+    }
+  }, 5000);
+</script>
+{% endblock %}

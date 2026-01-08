@@ -1,0 +1,146 @@
+{% extends "adminbase.html" %}
+{% load static %}
+
+{% block title %}Donation History{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-4">
+  <h2 class="mb-4">Donation Transaction History</h2>
+
+  <!-- Transactions Table -->
+  <div class="table-responsive">
+    <table class="table table-striped table-hover" id="transactionsTable">
+      <thead class="table-primary">
+        <tr>
+          <th>Date</th>
+          <th>Item</th>
+          <th>Charity</th>
+          <th>Action Type</th>
+          <th>Dispute Status</th>
+          <th>Note</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in transactions %}
+        <tr>
+          <td>
+            <small class="text-muted">{{ t.history_date|date:"M d, Y" }}</small><br>
+            <small>{{ t.history_date|date:"H:i" }}</small>
+          </td>
+          <td>
+            <strong>{{ t.claim_id.item_id.item_name }}</strong>
+            {% if t.claim_id.item_id.category_id %}
+            <br><small class="text-muted">{{ t.claim_id.item_id.category_id.category_name }}</small>
+            {% endif %}
+          </td>
+          <td>
+            {{ t.claim_id.charity_id.username }}<br>
+            <small class="text-muted">{{ t.claim_id.charity_id.email }}</small>
+          </td>
+          <td>
+            <span class="badge 
+              {% if t.transaction_type == 'donated' %}bg-success
+              {% elif t.transaction_type == 'claimed' %}bg-primary
+              {% elif t.transaction_type == 'disputed' %}bg-warning
+              {% else %}bg-info{% endif %}">
+              {{ t.get_transaction_type_display }}
+            </span>
+          </td>
+          <td>
+            <span class="badge 
+              {% if t.dispute_status == 'raised' %}bg-danger
+              {% elif t.dispute_status == 'resolved' %}bg-success
+              {% else %}bg-secondary{% endif %}">
+              {{ t.get_dispute_status_display }}
+            </span>
+          </td>
+          <td>
+            <span class="d-inline-block text-truncate" style="max-width: 200px;" 
+                  data-bs-toggle="tooltip" title="{{ t.log }}">
+              {{ t.log|default:"-" }}
+            </span>
+          </td>
+          <td>
+            <div class="btn-group btn-group-sm" role="group">
+              {% if t.dispute_status == 'raised' %}
+              <a href="{% url 'resolve_dispute' t.claim_id.id %}" class="btn btn-warning" 
+                 data-bs-toggle="tooltip" title="Resolve Dispute">
+                <i class="fas fa-handshake"></i>
+              </a>
+              {% else %}
+              <button class="btn btn-outline-secondary" disabled>
+                <i class="fas fa-check"></i>
+              </button>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="text-center py-4">
+            <div class="text-muted">
+              <i class="fas fa-receipt fa-2x mb-3"></i>
+              <p>No transactions found.</p>
+              {% if request.GET.type %}
+              <a href="{% url 'donation_history_admin' %}" class="btn btn-primary mt-2">
+                Clear Filters
+              </a>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  {% if transactions.has_other_pages %}
+  <nav aria-label="Transactions pagination" class="mt-4">
+    <ul class="pagination justify-content-center">
+      {% if transactions.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ transactions.previous_page_number }}{% if request.GET.type %}&type={{ request.GET.type }}{% endif %}" aria-label="Previous">
+          <span aria-hidden="true">&laquo;</span>
+        </a>
+      </li>
+      {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">&laquo;</span>
+      </li>
+      {% endif %}
+
+      {% for i in transactions.paginator.page_range %}
+        {% if transactions.number == i %}
+        <li class="page-item active"><span class="page-link">{{ i }}</span></li>
+        {% else %}
+        <li class="page-item"><a class="page-link" href="?page={{ i }}{% if request.GET.type %}&type={{ request.GET.type }}{% endif %}">{{ i }}</a></li>
+        {% endif %}
+      {% endfor %}
+
+      {% if transactions.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ transactions.next_page_number }}{% if request.GET.type %}&type={{ request.GET.type }}{% endif %}" aria-label="Next">
+          <span aria-hidden="true">&raquo;</span>
+        </a>
+      </li>
+      {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">&raquo;</span>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Initialize tooltips
+  const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+  const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+
+</script>
+{% endblock %}

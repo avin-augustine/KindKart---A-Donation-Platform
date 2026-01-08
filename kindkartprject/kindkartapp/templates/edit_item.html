@@ -1,0 +1,81 @@
+{% extends "donor_base.html" %}
+{% load static %}
+
+{% block title %}Edit Item{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-lg">
+        <div class="card-header bg-primary text-white py-3">
+          <h4 class="card-title mb-0 text-center">
+            <i class="fas fa-edit me-2"></i>Edit Item
+          </h4>
+        </div>
+        <div class="card-body p-4">
+          <form method="post">
+            {% csrf_token %}
+
+            <div class="row g-3">
+              <!-- Item Name -->
+              <div class="col-12">
+                <label for="item_name" class="form-label fw-semibold">
+                  <i class="fas fa-cube me-1"></i>Item Name
+                </label>
+                <input type="text" name="item_name" id="item_name" class="form-control" 
+                       value="{{ item.item_name }}" required>
+              </div>
+
+              <!-- Description -->
+              <div class="col-12">
+                <label for="description" class="form-label fw-semibold">
+                  <i class="fas fa-align-left me-1"></i>Description
+                </label>
+                <textarea name="description" id="description" class="form-control" 
+                          rows="4" required>{{ item.description }}</textarea>
+              </div>
+
+              <!-- Category -->
+              <div class="col-md-6">
+                <label for="category_id" class="form-label fw-semibold">
+                  <i class="fas fa-tag me-1"></i>Category
+                </label>
+                <select name="category_id" id="category_id" class="form-select" required>
+                  {% for cat in categories %}
+                  <option value="{{ cat.id }}" {% if item.category_id.id == cat.id %}selected{% endif %}>
+                    {{ cat.category_name }}
+                  </option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <!-- Status -->
+              <div class="col-md-6">
+                <label for="status" class="form-label fw-semibold">
+                  <i class="fas fa-info-circle me-1"></i>Status
+                </label>
+                <select name="status" id="status" class="form-select" required>
+                  <option value="available" {% if item.status == "available" %}selected{% endif %}>Available</option>
+                  <option value="claimed" {% if item.status == "claimed" %}selected{% endif %}>Claimed</option>
+                  <option value="removed" {% if item.status == "removed" %}selected{% endif %}>Removed</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+              <a href="{% url 'my_items' %}" class="btn btn-outline-secondary me-md-2">
+                <i class="fas fa-arrow-left me-1"></i> Cancel
+              </a>
+              <button type="submit" class="btn btn-primary-custom">
+                <i class="fas fa-save me-1"></i> Update Item
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

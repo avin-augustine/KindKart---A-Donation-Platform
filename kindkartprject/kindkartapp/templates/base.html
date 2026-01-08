@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Charifit{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #e9fff5;  /* Light green background */
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background-color: #2cc48d;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .navbar .logo {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .navbar .nav-links a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .navbar .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .main-content {
+      flex: 1; /* Take remaining space */
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 40px 0; /* Padding only top & bottom, not left/right */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    footer {
+      background-color: #2cc48d;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .navbar .nav-links {
+        margin-top: 10px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="navbar">
+    <div class="logo">Charifit</div>
+    <div class="nav-links">
+      <a href="{% url 'index' %}">Home</a>
+      <a href="{% url 'add_items' %}">Add Items</a>
+      <a href="{% url 'my_items' %}">My Items</a>
+      <a href="{% url 'logouts' %}">Logout</a> 
+    </div>
+  </div>
+
+  <!-- Page Content -->
+  <div class="main-content">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Charifit. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

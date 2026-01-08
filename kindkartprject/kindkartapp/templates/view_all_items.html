@@ -1,0 +1,153 @@
+{% extends "adminbase.html" %}
+{% load static %}
+
+{% block title %}All Items{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-4">
+  <h2 class="mb-4">All Listed Items ({{ items|length }})</h2>
+  
+  <!-- Search and Filter Section -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="input-group">
+        <input type="text" class="form-control" placeholder="Search items..." id="searchInput">
+        <button class="btn btn-outline-primary" type="button" id="searchButton">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <select class="form-select" id="categoryFilter">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+        <option value="{{ cat.category_name }}">{{ cat.category_name }}</option>
+        {% empty %}
+        <option value="">No categories available</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <!-- Debug info (remove in production) -->
+  {% if not categories %}
+  <div class="alert alert-warning">
+    <strong>Debug:</strong> No categories found in context. Categories count: {{ categories|length }}
+  </div>
+  {% endif %}
+
+  <!-- Items Table -->
+  <div class="table-responsive">
+    <table class="table table-striped table-hover" id="itemsTable">
+      <thead class="table-primary">
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Category</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item.item_name }}</td>
+          <td>
+            <span class="d-inline-block text-truncate" style="max-width: 200px;" 
+                  data-bs-toggle="tooltip" title="{{ item.description }}">
+              {{ item.description }}
+            </span>
+          </td>
+          <td>
+            {% if item.category_id %}
+            <span class="badge bg-secondary">{{ item.category_id.category_name }}</span>
+            {% else %}
+            <span class="badge bg-warning">No Category</span>
+            {% endif %}
+          </td>
+          <td>
+            <span class="badge 
+              {% if item.status == 'available' %}bg-success
+              {% elif item.status == 'claimed' %}bg-warning
+              {% elif item.status == 'donated' %}bg-info
+              {% else %}bg-secondary{% endif %}">
+              {{ item.status|title }}
+            </span>
+          </td>
+        </tr>
+        
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center py-4">
+            <div class="text-muted">
+              <i class="fas fa-box-open fa-2x mb-3"></i>
+              <p>No items found.</p>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination (if you add pagination later) -->
+  {% comment %}
+  {% if items.has_other_pages %}
+  <nav aria-label="Items pagination" class="mt-4">
+    <ul class="pagination justify-content-center">
+      {% if items.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ items.previous_page_number }}" aria-label="Previous">
+          <span aria-hidden="true">&laquo;</span>
+        </a>
+      </li>
+      {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">&laquo;</span>
+      </li>
+      {% endif %}
+
+      {% for i in items.paginator.page_range %}
+        {% if items.number == i %}
+        <li class="page-item active"><span class="page-link">{{ i }}</span></li>
+        {% else %}
+        <li class="page-item"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>
+        {% endif %}
+      {% endfor %}
+
+      {% if items.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ items.next_page_number }}" aria-label="Next">
+          <span aria-hidden="true">&raquo;</span>
+        </a>
+      </li>
+      {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">&raquo;</span>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+  {% endcomment %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Initialize tooltips
+  const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+  const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+
+  // Show confirmation for delete actions
+  document.addEventListener('DOMContentLoaded', function() {
+    const deleteButtons = document.querySelectorAll('.btn-outline-danger');
+    deleteButtons.forEach(button => {
+      button.addEventListener('click', function(e) {
+        if (!confirm('Are you sure you want to delete this item?')) {
+          e.preventDefault();
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}
